@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>التقويم الأسبوعي التفاعلي (الأحد → الخميس)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Moment + Moment-Hijri -->
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/min/moment-with-locales.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment-hijri@2.1.2/build/moment-hijri.min.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="left">
+      <h1>التقويم الأسبوعي التفاعلي</h1>
+      <small>الأسبوع الدراسي: الأحد ← الخميس — البيانات تُحفظ محليًا في المتصفح</small>
+    </div>
+    <div class="right">
+      <label>الفصل:
+        <select id="term">
+          <option value="t1">الفصل الدراسي الأول</option>
+          <option value="t2">الفصل الدراسي الثاني</option>
+        </select>
+      </label>
+      <label>بداية الفصل (ميلادي): <input type="date" id="termStart" /></label>
+      <label>عدد الأسابيع: <input type="number" id="weeksCount" min="1" max="30" value="16"/></label>
+      <button id="saveConfig">حفظ الإعدادات</button>
+      <span class="sep"></span>
+      <button id="prevWeek">◀ الأسبوع السابق</button>
+      <label>الأسبوع:
+        <select id="weekSelect"></select>
+      </label>
+      <button id="nextWeek">الأسبوع التالي ▶</button>
+      <span id="weekRange" class="range"></span>
+      <span class="sep"></span>
+      <button id="printBtn">🖨️ طباعة A4</button>
+      <button id="exportBtn">⬇️ نسخ احتياطي</button>
+      <label class="importLabel">⬆️ استعادة<input id="importInput" type="file" accept="application/json" hidden/></label>
+      <button id="clearBtn">🗑️ مسح بيانات هذا الفصل</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="week">
+      <table class="weekTable">
+        <thead>
+          <tr>
+            <th>اليوم</th>
+            <th>التاريخ (هجري)</th>
+            <th>التاريخ (ميلادي)</th>
+            <th>الحدث / الملاحظات</th>
+          </tr>
+        </thead>
+        <tbody id="weekBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>تلميح: حدّد بداية الفصل وعدد الأسابيع من الأعلى. يمكنك تصدير/استيراد بياناتك كملف JSON.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
